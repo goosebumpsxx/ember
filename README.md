@@ -77,3 +77,7 @@ Pings drop the `thinking` parameter (it requires `max_tokens` above the thinking
 - **Windows service:** Task Scheduler (no admin rights needed) instead of a Windows Service.
 - Agents must send `Content-Length` (chunked request bodies get 411). Responses to agents use `Connection: close`.
 - Keep-alive spend is capped in USD per day (`budget_usd_per_day`, default $1).
+
+## License
+
+MIT. See [LICENSE](LICENSE).

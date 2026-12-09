@@ -1,0 +1,57 @@
+# ember.conf - copy to the per-user config dir or pass with `ember -c ember.conf`
+#   Linux:   ~/.config/ember/ember.conf
+#   Windows: %APPDATA%\ember\ember.conf
+#   macOS:   ~/Library/Application Support/ember/ember.conf
+
+[server]
+listen = 127.0.0.1:8787
+# Each in-flight request (including a long SSE stream) holds one worker.
+workers = 64
+# db = ./ember.db          (default: next to the config dir)
+max_body_mb = 16
+log_level = info
+
+[cache]
+ttl_days = 30
+max_db_mb = 2048
+# Responses are cached only when temperature is 0, unless one of these is on
+# (or the request sends the header `X-Ember: force`).
+cache_nonzero_temperature = false
+cache_absent_temperature = false
+housekeeping_s = 600
+
+[keepalive]
+max_sessions = 8
+max_pings_per_hour = 60
+budget_usd_per_day = 1.00
+
+[normalize]
+# Drop system-prompt lines that start with this text (agents that inject the
+# current time break the provider cache every turn). Empty = off.
+strip_line_prefix =
+
+[provider.anthropic]
+upstream = https://api.anthropic.com
+type = anthropic
+keepalive = on
+ping_after_s = 270
+idle_window_s = 1200
+inject_cache_control = on
+# USD per million tokens, only used for the "saved" estimates
+price_in = 3.0
+price_out = 15.0
+price_cache_read = 0.30
+price_cache_write = 3.75
+
+[provider.deepseek]
+upstream = https://api.deepseek.com
+keepalive = off
+
+[provider.openai]
+upstream = https://api.openai.com
+keepalive = off
+
+# Any OpenAI-compatible API can be added without code changes:
+# [provider.openrouter]
+# upstream = https://openrouter.ai/api
+# keepalive = off

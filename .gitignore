@@ -1,0 +1,10 @@
+build/
+*.o
+ember
+ember_tests
+*.exe
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+ember.conf
